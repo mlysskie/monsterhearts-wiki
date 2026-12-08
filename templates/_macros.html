@@ -1,5 +1,5 @@
 {% macro polaroid(c, pin=True) -%}
-<a class="polaroid" href="{{ url_for('character', slug=c.slug) }}" data-id="{{ c.id }}">
+<a class="polaroid{% if c.is_npc %} npc{% endif %}" href="{{ url_for('character', slug=c.slug) }}" data-id="{{ c.id }}">
   {% if pin %}<span class="pin"></span>{% else %}<span class="tape"></span>{% endif %}
   <div class="img"{% if c.image_id %} style="background-image:url('{{ image_url(c.image_id) }}')"{% endif %}></div>
   <div class="cap">{{ c.name|lower }}{% if c.skin %}<br>&mdash; {{ c.skin|lower }} &mdash;{% endif %}</div>
@@ -31,5 +31,15 @@
     {% if is_master() %}<a href="{{ url_for('master_post', post_id=p.id) }}">[editar]</a>{% endif %}
   </div>
   {% for t in p.tags|tags %}<a class="strings-tag" href="{{ url_for('blog', tag=t) }}">{{ t }}</a>{% endfor %}
+</article>
+{%- endmacro %}
+
+{% macro arrival(c) -%}
+<article class="entry arrival">
+  <div class="meta">{{ c.created_at|fecha(True) }}</div>
+  <h3><a href="{{ url_for('character', slug=c.slug) }}">✿ {{ 'nuevx en el pueblo' if c.is_npc else 'se suma al elenco' }}: {{ c.name }}</a></h3>
+  {% if c.image_id %}<a href="{{ url_for('character', slug=c.slug) }}"><img class="cover thumb" src="{{ image_url(c.image_id) }}" alt=""></a>{% endif %}
+  <div class="body"><p>{% if c.skin %}<b>{{ c.skin|lower }}</b>{% if c.tagline %} · {% endif %}{% endif %}{{ c.tagline }}</p></div>
+  <div class="foot"><a href="{{ url_for('character', slug=c.slug) }}">» ver ficha en la wiki</a></div>
 </article>
 {%- endmacro %}

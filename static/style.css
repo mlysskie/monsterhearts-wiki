@@ -853,3 +853,11 @@ body.gate{
   .bb-img.left,.bb-img.right{float:none;max-width:100%;margin:8px auto;}
   .entry .cover.thumb{max-width:84px;max-height:100px;}
 }
+
+/* npcs en la pizarra: etiqueta chiquita para distinguirlos del elenco */
+.polaroid.npc .cap::after{
+  content:"npc";display:block;margin-top:3px;
+  font-family:var(--pixel);font-size:7px;letter-spacing:1px;color:var(--muted);
+}
+/* novedades: personaje recién llegado */
+.entry.arrival h3{font-size:15px;}

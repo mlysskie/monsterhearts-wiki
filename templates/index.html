@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import polaroid, entry %}
+{% from '_macros.html' import polaroid, entry, arrival %}
 {% block title %}inicio{% endblock %}
 {% block hero %}
 <section class="corkboard">
@@ -19,10 +19,10 @@
   <h2 class="section-title">últimas entradas</h2>
   <p class="section-sub">registrado tras la sesión, sin editar</p>
   </div>
-  {% for p in posts %}
-    {{ entry(p) }}
+  {% for n in news %}
+    {% if n.kind == 'post' %}{{ entry(n) }}{% else %}{{ arrival(n) }}{% endif %}
   {% else %}
     <article class="entry"><div class="body"><p>no hay entradas todavía. volvé cuando haya señal.</p></div></article>
   {% endfor %}
-  {% if posts %}<p style="text-align:right"><a href="{{ url_for('blog') }}">» ver toda la bitácora</a></p>{% endif %}
+  {% if has_posts %}<p style="text-align:right"><a href="{{ url_for('blog') }}">» ver toda la bitácora</a></p>{% endif %}
 {% endblock %}

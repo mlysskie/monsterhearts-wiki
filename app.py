@@ -344,16 +344,21 @@ def logout():
 @app.route("/")
 @require_access
 def index():
+    # la pizarra muestra a todo el elenco visible: primero los pjs, después los npcs
     chars = db.query(
-        "SELECT * FROM characters WHERE visible=%s AND is_npc=%s ORDER BY sort_order, name",
-        (True, False),
+        "SELECT * FROM characters WHERE visible=%s ORDER BY is_npc, sort_order, name",
+        (True,),
     )
     ids = {c["id"] for c in chars}
     links = [s for s in db.query("SELECT from_id, to_id, amount FROM strings WHERE amount > 0")
              if s["from_id"] in ids and s["to_id"] in ids]
     posts = db.query(
         "SELECT * FROM posts WHERE published=%s ORDER BY created_at DESC, id DESC LIMIT 4", (True,))
-    return page("index.html", board=chars, links=links, posts=with_comment_counts(posts))
+    # novedades: entradas de la bitácora mezcladas con personajes recién llegados al pueblo
+    news = [dict(p, kind="post") for p in with_comment_counts(posts)]
+    news += [dict(c, kind="arrival") for c in sorted(chars, key=lambda c: c["created_at"], reverse=True)[:4]]
+    news.sort(key=lambda n: n["created_at"], reverse=True)
+    return page("index.html", board=chars, links=links, news=news[:5], has_posts=bool(posts))
 
 
 def with_comment_counts(posts):
