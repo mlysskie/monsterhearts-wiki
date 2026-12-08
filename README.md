@@ -66,6 +66,10 @@ MASTER_PASSWORD=secreto INITIAL_ACCESS_CODE=luna-1996 python app.py
 
 Sin `DATABASE_URL` usa un SQLite local (`local.db`) para probar. Con `DATABASE_URL` usa Postgres.
 
+En Railway, `DATABASE_URL` del servicio web debe ser la referencia `${{Postgres.DATABASE_URL}}`
+(nunca la URL copiada a mano). Si falta, la app usa un SQLite temporal y los datos se pierden en cada deploy:
+revisa la línea `[config] base de datos:` en los Deploy Logs.
+
 ## Estructura
 
 ```
